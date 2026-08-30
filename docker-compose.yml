@@ -1,0 +1,17 @@
+services:
+    backend:
+        container_name: ag-backend
+        image: mongo:latest
+        restart: always
+        environment:
+            DB_NAME: argentum
+            MONGO_INITDB_DATABASE: argetnum
+        ports:
+            - 27017:27017
+        volumes:
+            - ./.docker/ag-backend/seed-mongodb.js:/docker-entrypoint-initdb.d/seed-mongodb.js
+            # map mongoDB database to a shared volume to persist the data
+            - mongodb_data_container:/data/db
+
+volumes:
+    mongodb_data_container:
