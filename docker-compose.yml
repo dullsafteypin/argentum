@@ -13,5 +13,22 @@ services:
             # map mongoDB database to a shared volume to persist the data
             - mongodb_data_container:/data/db
 
+    application:
+        container_name: ag-application
+        image: node:lts-alpine
+        ports:
+            - "3000:3000"
+        volumes:
+            - ./apps:/home/node/code
+        working_dir: /home/node/code/ag-application
+        depends_on:
+            - backend
+        environment:
+            - HOST=0.0.0.0
+            - CHOKIDAR_USEPOLLING=true
+            - CHOKIDAR_INTERVAL=100
+        tty: true
+        command: "npm run dev"
+
 volumes:
     mongodb_data_container:
