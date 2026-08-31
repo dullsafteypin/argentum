@@ -19,7 +19,7 @@ services:
         ports:
             - "3000:3000"
         volumes:
-            - ./apps:/home/node/code
+          - ./apps:/home/node/code
         working_dir: /home/node/code/ag-application
         depends_on:
             - backend
@@ -29,6 +29,7 @@ services:
             - CHOKIDAR_INTERVAL=100
         tty: true
         command: "npm run dev"
+        user: 1000:1000
 
 volumes:
     mongodb_data_container:
