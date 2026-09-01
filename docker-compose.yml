@@ -29,7 +29,7 @@ services:
             - CHOKIDAR_INTERVAL=100
         tty: true
         command: "npm run dev"
-        user: 1000:1000
+        user: ${MY_USER}
 
 volumes:
     mongodb_data_container:
